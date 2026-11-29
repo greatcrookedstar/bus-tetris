@@ -24,7 +24,7 @@ class Notifications:
         )
         
         panel = pygame.Rect(
-            510, 390, 280, 65
+            550, 390, 200, 65
         )
         
         pygame.draw.rect(
