@@ -1,61 +1,96 @@
 import pygame
 
-pygame.init()
+from settings import (
+    WIDTH,
+    HEIGHT,
+    PURPLE,
+    LIGHT_PURPLE,
+    WHITE,
+    FPS
+)
 
-WIDTH = 500
-HEIGHT = 600
+def show_menu(screen):
+    background = pygame.image.load(
+        "assets/menu_background.jpg"
+    )
 
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Bus Tetris")
+    background = pygame.transform.smoothscale(
+        background, (WIDTH, HEIGHT)
+    )
 
-background = pygame.image.load("assets/menu_background.jpg")
-background = pygame.transform.smoothscale(background, (WIDTH, HEIGHT))
+    font = pygame.font.SysFont(
+        "arial", 30, bold=True
+    )
 
-PURPLE = (126, 75, 151)
-LIGHT_PURPLE = (165, 112, 186)
-WHITE = (255, 255, 255)
+    play_button = pygame.Rect(
+        WIDTH // 2 - 125, 330, 250, 60
+    )
 
-font = pygame.font.SysFont("arial", 30, bold=True)
+    exit_button = pygame.Rect(
+        WIDTH // 2 - 125, 410, 250, 60
+    )
 
-play_button = pygame.Rect(125, 330, 250, 60)
-exit_button = pygame.Rect(125, 410, 250, 60)
+    clock = pygame.time.Clock()
 
-clock = pygame.time.Clock()
-running = True
+    while True:
+        mouse_pos = pygame.mouse.get_pos()
 
-while running:
-    mouse_pos = pygame.mouse.get_pos()
+        screen.blit(background, (0, 0))
 
-    screen.blit(background, (0, 0))
+        for button, label in [
+            (play_button, "PLAY"),
+            (exit_button, "EXIT")
+        ]:
+            color = (
+                LIGHT_PURPLE
+                if button.collidepoint(mouse_pos)
+                else PURPLE
+            )
 
-    for button, label in [
-        (play_button, "PLAY"),
-        (exit_button, "EXIT")
-    ]:
-        color = LIGHT_PURPLE if button.collidepoint(mouse_pos) else PURPLE
+            pygame.draw.rect(
+                screen, color, button,
+                border_radius=20
+            )
 
-        pygame.draw.rect(screen, color, button, border_radius=20)
-        pygame.draw.rect(screen, WHITE, button, 3, border_radius=20)
+            pygame.draw.rect(
+                screen, WHITE, button, 3,
+                border_radius=20
+            )
 
-        text = font.render(label, True, WHITE)
-        screen.blit(
-            text,
-            text.get_rect(center=button.center)
-        )
+            text = font.render(
+                label, True, WHITE
+            )
 
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
+            screen.blit(
+                text,
+                text.get_rect(center=button.center)
+            )
 
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == 1:
-                if play_button.collidepoint(event.pos):
-                    print("Game started")
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return "exit"
 
-                if exit_button.collidepoint(event.pos):
-                    running = False
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == 1:
 
-    pygame.display.flip()
-    clock.tick(60)
+                    if play_button.collidepoint(event.pos):
+                        return "play"
 
-pygame.quit()
+                    if exit_button.collidepoint(event.pos):
+                        return "exit"
+
+        pygame.display.flip()
+        clock.tick(FPS)
+
+if __name__ == "__main__":
+    pygame.init()
+
+    screen = pygame.display.set_mode(
+        (WIDTH, HEIGHT)
+    )
+
+    pygame.display.set_caption("Bus Tetris")
+
+    show_menu(screen)
+
+    pygame.quit()
