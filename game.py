@@ -399,12 +399,12 @@ def draw_game(
         )
 
         screen.blit(
-            text, (520, 20 + i * 38)
+            text, (560, 20 + i * 38)
         )
 
     # Контролёр
     draw_controller(
-        screen, controller, 600, 175
+        screen, controller, 615, 175
     )
 
     bonus_text = font.render(
@@ -416,24 +416,24 @@ def draw_game(
     screen.blit(
         bonus_text,
         bonus_text.get_rect(
-            center=(650, 290)
+            center=(650, 270)
         )
     )
 
     random_button = pygame.Rect(
-        520, 310, 260, 35
+        550, 300, 200, 35
     )
 
     select_button = pygame.Rect(
-        520, 350, 260, 35
+        550, 345, 200, 35
     )
 
     help_button = pygame.Rect(
-        520, 465, 260, 35
+        550, 465, 200, 35
     )
 
     pause_button = pygame.Rect(
-        520, 510, 260, 35
+        550, 510, 200, 35
     )
 
     draw_button(
@@ -476,7 +476,7 @@ def draw_game(
     )
 
     screen.blit(
-        text, (15, 520)
+        text, (15, 820)
     )
 
     menu_text = small_font.render(
@@ -486,7 +486,7 @@ def draw_game(
     )
 
     screen.blit(
-        menu_text, (15, 555)
+        menu_text, (15, 855)
     )
 
     # Подсветка выбранной клетки
@@ -514,7 +514,7 @@ def draw_game(
     # Пауза
     if paused:
         overlay = pygame.Surface(
-            (500, 500),
+            (COLS*CELL,ROWS*CELL),
             pygame.SRCALPHA
         )
 
