@@ -24,3 +24,8 @@
 *   **Язык:** Python 
 *   **Библиотека:** Pygame
 *   **Сборка:** PyInstaller
+
+## Разрабатывали
+* @lonqqe
+* @greatcrookedstar
+* @Viktriti
